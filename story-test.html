@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dutch Corner — Story Test</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Patrick+Hand&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background: #f4eadb;
+
+            color: #251811;
+
+            font-family: "DM Sans", sans-serif;
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* =========================================
+           DEMO HEADER
+        ========================================= */
+
+        .demo-header {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            padding: 24px 40px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            z-index: 100;
+
+            mix-blend-mode: multiply;
+
+        }
+
+
+        .demo-logo {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.16em;
+
+        }
+
+
+        .demo-label {
+
+            font-size: 10px;
+
+            letter-spacing: 0.18em;
+
+            text-transform: uppercase;
+
+            opacity: .55;
+
+        }
+
+
+        /* =========================================
+           STORY SECTION
+        ========================================= */
+
+        .story-section {
+
+            position: relative;
+
+            height: 400vh;
+
+        }
+
+
+        .story-pin {
+
+            position: sticky;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            background: #f4eadb;
+
+        }
+
+
+        /* =========================================
+           BACKGROUND
+        ========================================= */
+
+        .story-background {
+
+            position: absolute;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+        }
+
+
+        .background-circle {
+
+            position: absolute;
+
+            width: 55vw;
+
+            height: 55vw;
+
+            border-radius: 50%;
+
+            background: #e5cdb1;
+
+            right: -15vw;
+
+            top: -20vw;
+
+            opacity: .55;
+
+        }
+
+
+        .background-circle-two {
+
+            position: absolute;
+
+            width: 35vw;
+
+            height: 35vw;
+
+            border-radius: 50%;
+
+            background: #d6b38d;
+
+            left: -15vw;
+
+            bottom: -15vw;
+
+            opacity: .35;
+
+        }
+
+
+        .background-word {
+
+            position: absolute;
+
+            left: 2vw;
+
+            bottom: -5vh;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 18vw;
+
+            line-height: .8;
+
+            color: rgba(73, 40, 22, .055);
+
+            white-space: nowrap;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           HORIZONTAL TRACK
+        ========================================= */
+
+        .story-track {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            height: 100%;
+
+            display: flex;
+
+            width: 400vw;
+
+            will-change: transform;
+
+        }
+
+
+        /* =========================================
+           STORY PANEL
+        ========================================= */
+
+        .story-panel {
+
+            position: relative;
+
+            width: 100vw;
+
+            height: 100vh;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 100px 8vw;
+
+        }
+
+
+        /* =========================================
+           PANEL NUMBER
+        ========================================= */
+
+        .panel-number {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 4vw;
+
+            transform: translateY(-50%);
+
+            font-size: 11px;
+
+            letter-spacing: .18em;
+
+            writing-mode: vertical-rl;
+
+            opacity: .4;
+
+        }
+
+
+        /* =========================================
+           VISUAL
+        ========================================= */
+
+        .story-image-wrap {
+
+            position: absolute;
+
+            width: min(42vw, 560px);
+
+            height: min(62vh, 650px);
+
+            right: 10vw;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .story-image-bg {
+
+            position: absolute;
+
+            width: 85%;
+
+            height: 85%;
+
+            border-radius: 50%;
+
+            background: #d6b38d;
+
+            filter: blur(2px);
+
+        }
+
+
+        .story-image {
+
+            position: relative;
+
+            width: 82%;
+
+            max-height: 90%;
+
+            object-fit: contain;
+
+            z-index: 2;
+
+            filter: drop-shadow(
+                0 35px 30px rgba(51, 27, 13, .20)
+            );
+
+        }
+
+
+        /* =========================================
+           TEXT
+        ========================================= */
+
+        .story-copy {
+
+            position: relative;
+
+            z-index: 5;
+
+            width: min(48vw, 620px);
+
+        }
+
+
+        .story-eyebrow {
+
+            font-size: 11px;
+
+            letter-spacing: .2em;
+
+            font-weight: 700;
+
+            margin-bottom: 24px;
+
+            opacity: .55;
+
+        }
+
+
+        .story-title {
+
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(60px, 7vw, 110px);
+
+            line-height: .9;
+
+            letter-spacing: -.055em;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .story-title span {
+
+            display: block;
+
+            font-style: italic;
+
+            color: #9a5b35;
+
+        }
+
+
+        .story-description {
+
+            margin-top: 32px;
+
+            max-width: 390px;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            opacity: .65;
+
+        }
+
+
+        /* =========================================
+           HANDWRITTEN
+        ========================================= */
+
+        .story-note {
+
+            position: absolute;
+
+            right: 8vw;
+
+            bottom: 12vh;
+
+            font-family: "Patrick Hand", cursive;
+
+            font-size: 22px;
+
+            transform: rotate(-7deg);
+
+            color: #8d5133;
+
+            z-index: 10;
+
+        }
+
+
+        .story-note::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 80px;
+
+            height: 1px;
+
+            background: currentColor;
+
+            left: -90px;
+
+            top: 50%;
+
+            transform: rotate(-10deg);
+
+        }
+
+
+        /* =========================================
+           PROGRESS
+        ========================================= */
+
+        .story-ui {
+
+            position: absolute;
+
+            left: 50%;
+
+            bottom: 34px;
+
+            transform: translateX(-50%);
+
+            width: min(500px, 70vw);
+
+            z-index: 50;
+
+        }
+
+
+        .story-progress-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 10px;
+
+            font-size: 10px;
+
+            letter-spacing: .16em;
+
+            opacity: .55;
+
+        }
+
+
+        .story-progress-line {
+
+            width: 100%;
+
+            height: 2px;
+
+            background: rgba(37, 24, 17, .15);
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .story-progress-fill {
+
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
+
+            width: 25%;
+
+            height: 100%;
+
+            background: #251811;
+
+            transform-origin: left center;
+
+        }
+
+
+        /* =========================================
+           SCROLL HINT
+        ========================================= */
+
+        .scroll-hint {
+
+            position: absolute;
+
+            right: 40px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            writing-mode: vertical-rl;
+
+            font-size: 9px;
+
+            letter-spacing: .2em;
+
+            opacity: .4;
+
+            z-index: 20;
+
+        }
+
+
+        /* =========================================
+           DECORATIVE DOTS
+        ========================================= */
+
+        .story-dot {
+
+            position: absolute;
+
+            width: 9px;
+
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #9a5b35;
+
+            opacity: .7;
+
+        }
+
+
+        .dot-one {
+
+            top: 22%;
+
+            left: 42%;
+
+        }
+
+
+        .dot-two {
+
+            bottom: 25%;
+
+            left: 55%;
+
+            width: 5px;
+
+            height: 5px;
+
+        }
+
+
+        /* =========================================
+           PANEL VARIATIONS
+        ========================================= */
+
+        .panel-two .story-image-wrap {
+
+            right: 13vw;
+
+            width: min(38vw, 520px);
+
+        }
+
+
+        .panel-two .story-image-bg {
+
+            border-radius: 42% 58% 55% 45%;
+
+            background: #d8b58f;
+
+            transform: rotate(12deg);
+
+        }
+
+
+        .panel-three .story-image-wrap {
+
+            right: 8vw;
+
+        }
+
+
+        .panel-three .story-image-bg {
+
+            width: 72%;
+
+            height: 72%;
+
+            background: #cba27c;
+
+        }
+
+
+        .panel-four {
+
+            background: #251811;
+
+            color: #f4eadb;
+
+        }
+
+
+        .panel-four .story-title span {
+
+            color: #d9a77c;
+
+        }
+
+
+        .panel-four .story-eyebrow {
+
+            opacity: .45;
+
+        }
+
+
+        .panel-four .story-description {
+
+            opacity: .6;
+
+        }
+
+
+        .panel-four .story-image-bg {
+
+            background: #5b3826;
+
+        }
+
+
+        .panel-four .story-note {
+
+            color: #d9a77c;
+
+        }
+
+
+        .panel-four .panel-number {
+
+            opacity: .25;
+
+        }
+
+
+        .panel-four .story-progress-line {
+
+            background: rgba(244, 234, 219, .18);
+
+        }
+
+
+        .panel-four .story-progress-fill {
+
+            background: #f4eadb;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .demo-header {
+
+                padding: 20px;
+
+            }
+
+
+            .demo-label {
+
+                display: none;
+
+            }
+
+
+            .story-section {
+
+                height: 400vh;
+
+            }
+
+
+            .story-panel {
+
+                padding: 100px 24px 120px;
+
+                align-items: flex-start;
+
+            }
+
+
+            .panel-number {
+
+                top: 105px;
+
+                left: auto;
+
+                right: 22px;
+
+                writing-mode: horizontal-tb;
+
+                transform: none;
+
+            }
+
+
+            .story-copy {
+
+                width: 100%;
+
+                padding-top: 35px;
+
+            }
+
+
+            .story-eyebrow {
+
+                font-size: 9px;
+
+                margin-bottom: 18px;
+
+            }
+
+
+            .story-title {
+
+                font-size: clamp(50px, 15vw, 82px);
+
+                line-height: .88;
+
+            }
+
+
+            .story-description {
+
+                margin-top: 22px;
+
+                max-width: 280px;
+
+                font-size: 13px;
+
+            }
+
+
+            .story-image-wrap {
+
+                width: 85vw;
+
+                height: 43vh;
+
+                right: 50%;
+
+                top: auto;
+
+                bottom: 15vh;
+
+                transform: translateX(50%);
+
+            }
+
+
+            .story-image {
+
+                width: 75%;
+
+                max-height: 100%;
+
+            }
+
+
+            .story-note {
+
+                right: 24px;
+
+                bottom: 24vh;
+
+                font-size: 18px;
+
+            }
+
+
+            .story-note::before {
+
+                display: none;
+
+            }
+
+
+            .story-ui {
+
+                bottom: 22px;
+
+                width: calc(100% - 48px);
+
+            }
+
+
+            .scroll-hint {
+
+                display: none;
+
+            }
+
+
+            .background-word {
+
+                font-size: 30vw;
+
+                bottom: 5vh;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="demo-header">
+
+        <div class="demo-logo">
+            COOKIE CORNER
+        </div>
+
+        <div class="demo-label">
+            STORY EXPERIENCE / TEST
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         STORY
+    ========================================== -->
+
+    <section class="story-section">
+
+
+        <div class="story-pin">
+
+
+            <!-- BACKGROUND -->
+
+            <div class="story-background">
+
+                <div class="background-circle"></div>
+
+                <div class="background-circle-two"></div>
+
+                <div class="background-word">
+                    DUTCH
+                </div>
+
+            </div>
+
+
+
+            <!-- TRACK -->
+
+            <div class="story-track">
+
+
+                <!-- =================================
+                     STORY 01
+                ================================== -->
+
+                <article class="story-panel panel-one">
+
+
+                    <span class="panel-number">
+                        01 / 04
+                    </span>
+
+
+                    <div class="story-copy">
+
+                        <p class="story-eyebrow">
+                            THE BEGINNING
+                        </p>
+
+                        <h2 class="story-title">
+
+                            IT STARTED
+
+                            <span>
+                                WITH A CRAVING.
+                            </span>
+
+                        </h2>
+
+                        <p class="story-description">
+
+                            A little idea.
+                            A sweet tooth.
+                            And a corner made for both.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="story-image-wrap">
+
+                        <div class="story-image-bg"></div>
+
+                        <img
+                            class="story-image"
+                            src="assets/cookie.png"
+                            alt="Dutch Corner cookie"
+                        >
+
+                    </div>
+
+
+                    <div class="story-note">
+                        every story starts somewhere...
+                    </div>
+
+
+                    <div class="story-dot dot-one"></div>
+                    <div class="story-dot dot-two"></div>
+
+                </article>
+
+
+
+                <!-- =================================
+                     STORY 02
+                ================================== -->
+
+                <article class="story-panel panel-two">
+
+
+                    <span class="panel-number">
+                        02 / 04
+                    </span>
+
+
+                    <div class="story-copy">
+
+                        <p class="story-eyebrow">
+                            THE FIRST CORNER
+                        </p>
+
+                        <h2 class="story-title">
+
+                            ONE LITTLE
+
+                            <span>
+                                CORNER.
+                            </span>
+
+                        </h2>
+
+                        <p class="story-description">
+
+                            What started small
+                            slowly became a place
+                            people came back to.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="story-image-wrap">
+
+                        <div class="story-image-bg"></div>
+
+                        <img
+                            class="story-image"
+                            src="assets/waffle.png"
+                            alt="Dutch Corner waffle"
+                        >
+
+                    </div>
+
+
+                    <div class="story-note">
+                        then word started spreading...
+                    </div>
+
+                </article>
+
+
+
+                <!-- =================================
+                     STORY 03
+                ================================== -->
+
+                <article class="story-panel panel-three">
+
+
+                    <span class="panel-number">
+                        03 / 04
+                    </span>
+
+
+                    <div class="story-copy">
+
+                        <p class="story-eyebrow">
+                            THE CRAVING GREW
+                        </p>
+
+                        <h2 class="story-title">
+
+                            THEN PEOPLE
+
+                            <span>
+                                KEPT COMING BACK.
+                            </span>
+
+                        </h2>
+
+                        <p class="story-description">
+
+                            Warm cookies.
+                            Loaded waffles.
+                            Cheesecakes.
+                            More reasons to stay.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="story-image-wrap">
+
+                        <div class="story-image-bg"></div>
+
+                        <img
+                            class="story-image"
+                            src="assets/cheesecake.png"
+                            alt="Dutch Corner cheesecake"
+                        >
+
+                    </div>
+
+
+                    <div class="story-note">
+                        one craving became many...
+                    </div>
+
+                </article>
+
+
+
+                <!-- =================================
+                     STORY 04
+                ================================== -->
+
+                <article class="story-panel panel-four">
+
+
+                    <span class="panel-number">
+                        04 / 04
+                    </span>
+
+
+                    <div class="story-copy">
+
+                        <p class="story-eyebrow">
+                            TODAY
+                        </p>
+
+                        <h2 class="story-title">
+
+                            MORE CORNERS.
+
+                            <span>
+                                MORE CRAVINGS.
+                            </span>
+
+                        </h2>
+
+                        <p class="story-description">
+
+                            And the story is still being
+                            written — one dessert at
+                            a time.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="story-image-wrap">
+
+                        <div class="story-image-bg"></div>
+
+                        <img
+                            class="story-image"
+                            src="assets/croisant.png"
+                            alt="Dutch Corner chocolate shake"
+                        >
+
+                    </div>
+
+
+                    <div class="story-note">
+                        and we're just getting started.
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 UI
+            ================================== -->
+
+            <div class="story-ui">
+
+                <div class="story-progress-top">
+
+                    <span class="story-current">
+                        01
+                    </span>
+
+                    <span>
+                        OUR STORY
+                    </span>
+
+                    <span>
+                        04
+                    </span>
+
+                </div>
+
+
+                <div class="story-progress-line">
+
+                    <div class="story-progress-fill"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="scroll-hint">
+                SCROLL TO CONTINUE
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+
+<section class="locations-postcards" id="locations">
+
+    <!-- background cookie -->
+
+    <div class="locations-postcard-cookie">
+        <img
+            src="assets/cookie.png"
+            alt=""
+        >
+    </div>
+
+
+    <!-- heading -->
+
+    <div class="locations-postcard-heading">
+
+        <p>
+            THERE'S ALWAYS A CORNER NEARBY
+        </p>
+
+        <h2>
+            FIND YOUR
+            <span>CORNER.</span>
+        </h2>
+
+    </div>
+
+
+    <!-- cards -->
+
+    <div class="locations-postcard-track">
+
+
+        <!-- =================================
+             MANGALURU
+        ================================== -->
+
+        <article class="location-postcard postcard-mangalore">
+
+            <div class="postcard-top">
+
+                <span>
+                    01
+                </span>
+
+                <span>
+                    DESSERT CORNER
+                </span>
+
+            </div>
+
+
+            <div class="postcard-image">
+
+                <img
+                    src="assets/location-balmatta.jpg"
+                    alt="Dutch Corner Mangaluru"
+                >
+
+                <div class="postcard-image-label">
+                    MANGALURU
+                </div>
+
+            </div>
+
+
+            <div class="postcard-info">
+
+                <div>
+
+                    <p>
+                        YOUR ORIGINAL CORNER
+                    </p>
+
+                    <h3>
+                        MANGALURU
+                    </h3>
+
+                    <span>
+                        BALMATTA
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Dutch+Corner+Balmatta+Mangalore"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="postcard-button"
+                >
+
+                    FIND THIS CORNER
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================
+             BANGALORE
+        ================================== -->
+
+        <article class="location-postcard postcard-bangalore">
+
+            <div class="postcard-top">
+
+                <span>
+                    02
+                </span>
+
+                <span>
+                    NEW CORNER
+                </span>
+
+            </div>
+
+
+            <div class="postcard-image">
+
+                <img
+                    src="assets/location-bangalore.jpg"
+                    alt="Dutch Corner Bangalore"
+                >
+
+                <div class="postcard-image-label">
+                    BANGALORE
+                </div>
+
+            </div>
+
+
+            <div class="postcard-info">
+
+                <div>
+
+                    <p>
+                        A NEW CRAVING SPOT
+                    </p>
+
+                    <h3>
+                        BANGALORE
+                    </h3>
+
+                    <span>
+                        YOUR NEXT CORNER
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="#"
+                    class="postcard-button"
+                >
+
+                    FIND THIS CORNER
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+ <article class="location-postcard postcard-bangalore">
+
+            <div class="postcard-top">
+
+                <span>
+                    02
+                </span>
+
+                <span>
+                    NEW CORNER
+                </span>
+
+            </div>
+
+
+            <div class="postcard-image">
+
+                <img
+                    src="assets/location-bangalore.jpg"
+                    alt="Dutch Corner Bangalore"
+                >
+
+                <div class="postcard-image-label">
+                    BANGALORE
+                </div>
+
+            </div>
+
+
+            <div class="postcard-info">
+
+                <div>
+
+                    <p>
+                        A NEW CRAVING SPOT
+                    </p>
+
+                    <h3>
+                        BANGALORE
+                    </h3>
+
+                    <span>
+                        YOUR NEXT CORNER
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="#"
+                    class="postcard-button"
+                >
+
+                    FIND THIS CORNER
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </article>
+        <!-- =================================
+             COMING SOON
+        ================================== -->
+
+        <!-- <article class="location-postcard postcard-coming">
+
+            <div class="postcard-top">
+
+                <span>
+                    03
+                </span>
+
+                <span>
+                    NEXT UP
+                </span>
+
+            </div>
+
+
+            <div class="coming-content">
+
+                <p>
+                    THE NEXT
+                </p>
+
+                <h3>
+                    CORNER.
+                </h3>
+
+                <span>
+                    COMING SOON.
+                </span>
+
+
+                <div class="coming-big-arrow">
+                    ↘
+                </div>
+
+            </div>
+
+
+            <div class="coming-footer">
+
+                <span>
+                    MORE CITIES
+                </span>
+
+                <span>
+                    MORE CRAVINGS.
+                </span>
+
+            </div>
+
+        </article> -->
+
+    </div>
+
+
+    <!-- mobile hint -->
+
+    <div class="locations-swipe-hint">
+
+        <span>
+            SWIPE TO EXPLORE
+        </span>
+
+        <span>
+            →
+        </span>
+
+    </div>
+
+
+    <!-- handwritten note -->
+
+    <div class="locations-postcard-note">
+
+        <span>
+            wherever you are,
+        </span>
+
+        <strong>
+            there's probably a corner waiting.
+        </strong>
+
+    </div>
+
+</section>
+
+    <!-- =========================================
+         GSAP
+    ========================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+    ></script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"
+    ></script>
+
+
+
+    <script>
+
+        /* =========================================
+           SETUP
+        ========================================== */
+
+        gsap.registerPlugin(ScrollTrigger);
+
+
+        /* =========================================
+           STORY HORIZONTAL SCROLL
+        ========================================== */
+
+        const track =
+            document.querySelector(".story-track");
+
+        const section =
+            document.querySelector(".story-section");
+
+        const panels =
+            gsap.utils.toArray(".story-panel");
+
+        const progress =
+            document.querySelector(".story-progress-fill");
+
+        const currentNumber =
+            document.querySelector(".story-current");
+
+
+        /* =========================================
+           MAIN STORY TIMELINE
+        ========================================== */
+
+        const storyTimeline = gsap.timeline({
+
+            scrollTrigger: {
+
+                trigger: section,
+
+                start: "top top",
+
+                end: () => "+=" + (
+                    window.innerHeight * 3
+                ),
+
+                scrub: 1,
+
+                pin: false,
+
+                invalidateOnRefresh: true
+
+            }
+
+        });
+
+
+        storyTimeline.to(track, {
+
+            xPercent: -75,
+
+            ease: "none"
+
+        });
+
+
+        /* =========================================
+           PROGRESS
+        ========================================== */
+
+        ScrollTrigger.create({
+
+            trigger: section,
+
+            start: "top top",
+
+            end: () => "+=" + (
+                window.innerHeight * 3
+            ),
+
+            scrub: true,
+
+            onUpdate: self => {
+
+                const value =
+                    self.progress * 100;
+
+                progress.style.width =
+                    `${Math.max(25, value)}%`;
+
+
+                const chapter =
+                    Math.min(
+                        4,
+                        Math.floor(
+                            self.progress * 4
+                        ) + 1
+                    );
+
+
+                currentNumber.textContent =
+                    `0${chapter}`;
+
+            }
+
+        });
+
+
+        /* =========================================
+           PANEL ENTRANCES
+        ========================================== */
+
+        panels.forEach((panel, index) => {
+
+            const image =
+                panel.querySelector(".story-image");
+
+            const copy =
+                panel.querySelector(".story-copy");
+
+            const note =
+                panel.querySelector(".story-note");
+
+
+            /* Image movement */
+
+            gsap.fromTo(
+
+                image,
+
+                {
+
+                    scale: .75,
+
+                    rotation: -8,
+
+                    opacity: 0
+
+                },
+
+                {
+
+                    scale: 1,
+
+                    rotation: 0,
+
+                    opacity: 1,
+
+                    duration: 1.2,
+
+                    ease: "power3.out",
+
+                    scrollTrigger: {
+
+                        trigger: panel,
+
+                        containerAnimation:
+                            storyTimeline,
+
+                        start: "left 75%",
+
+                        end: "left 35%",
+
+                        scrub: true
+
+                    }
+
+                }
+
+            );
+
+
+            /* Text */
+
+            gsap.fromTo(
+
+                copy,
+
+                {
+
+                    x: 100,
+
+                    opacity: 0
+
+                },
+
+                {
+
+                    x: 0,
+
+                    opacity: 1,
+
+                    ease: "power3.out",
+
+                    scrollTrigger: {
+
+                        trigger: panel,
+
+                        containerAnimation:
+                            storyTimeline,
+
+                        start: "left 75%",
+
+                        end: "left 45%",
+
+                        scrub: true
+
+                    }
+
+                }
+
+            );
+
+
+            /* Handwritten note */
+
+            if (note) {
+
+                gsap.fromTo(
+
+                    note,
+
+                    {
+
+                        y: 20,
+
+                        opacity: 0,
+
+                        rotation: -12
+
+                    },
+
+                    {
+
+                        y: 0,
+
+                        opacity: 1,
+
+                        rotation: -7,
+
+                        ease: "power2.out",
+
+                        scrollTrigger: {
+
+                            trigger: panel,
+
+                            containerAnimation:
+                                storyTimeline,
+
+                            start: "left 55%",
+
+                            end: "left 35%",
+
+                            scrub: true
+
+                        }
+
+                    }
+
+                );
+
+            }
+
+        });
+
+
+        /* =========================================
+           IMAGE PARALLAX
+        ========================================== */
+
+        panels.forEach(panel => {
+
+            const image =
+                panel.querySelector(".story-image");
+
+
+            gsap.to(image, {
+
+                y: -25,
+
+                ease: "none",
+
+                scrollTrigger: {
+
+                    trigger: panel,
+
+                    containerAnimation:
+                        storyTimeline,
+
+                    start: "left right",
+
+                    end: "right left",
+
+                    scrub: 1
+
+                }
+
+            });
+
+        });
+
+
+        /* =========================================
+           REFRESH
+        ========================================== */
+
+        window.addEventListener(
+            "load",
+            () => {
+
+                ScrollTrigger.refresh();
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
