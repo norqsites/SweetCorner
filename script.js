@@ -609,7 +609,7 @@ const desserts = {
 
         name: "VIRAL COOKIE",
 
-        image: "assets/cookie.png",
+        image: "assets/Cookie.png",
 
         description:
             "Warm, gooey and loaded with chocolate. The kind of cookie that disappears before you know it.",
@@ -1942,7 +1942,7 @@ if (biteCookie) {
             );
 
             cookieImage.src =
-                "assets/cookie.png";
+                "assets/Cookie.png";
 
             if (biteNote) {
 
